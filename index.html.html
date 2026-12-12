@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>진선여고 한국사2 초고난도 문제 생성기</title>
+<meta name="claude:search" content="8·15 광복 이후 현대사 사건의 순서 배열, 연도 쓰기, 사건 사이 시기, 빈칸 채우기 문제를 무한히 만들어 주는 연습 사이트입니다. 틀린 문제는 정답과 연표를 보여 주고 오답노트에 모아 줍니다. 한국사 시험 대비 퀴즈와 비슷합니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#faf8f4;--fg:#1d1b18;--mu:#6b665e;--cd:#fff;--bd:#ddd6c9;--ac:#7a1f2b;--ok:#1f7a4a;--no:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17150f;--fg:#efe9dc;--mu:#a39c8d;--cd:#221f18;--bd:#3a3529;--ac:#e08a96;--ok:#6fd09a;--no:#ff8a80;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#17150f;--fg:#efe9dc;--mu:#a39c8d;--cd:#221f18;--bd:#3a3529;--ac:#e08a96;--ok:#6fd09a;--no:#ff8a80;color-scheme:dark}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:'Noto Sans KR',system-ui,sans-serif;line-height:1.6}
+main{max-width:680px;margin:0 auto;padding:16px}
+h1{font-size:19px;margin:4px 0 2px;color:var(--ac)}.sub{color:var(--mu);font-size:13px;margin-bottom:12px}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+button{font:inherit;border:1px solid var(--bd);background:var(--cd);color:var(--fg);border-radius:10px;padding:8px 12px;cursor:pointer}
+button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:10px 0}
+.big{font-size:19px;font-weight:700;margin:8px 0;color:var(--ac)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--cd))}
+.opt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 18%,var(--cd))}
+input{font:inherit;padding:9px;border:1px solid var(--bd);border-radius:10px;background:var(--cd);color:var(--fg);width:120px}
+.res{margin-top:10px;padding:10px;border-radius:10px;font-size:14px;border:1px solid var(--bd)}
+.g{color:var(--ok);font-weight:700}.b{color:var(--no);font-weight:700}.mu{color:var(--mu);font-size:13px}
+ol.it{padding-left:0;list-style:none;margin:6px 0}
+</style></head><body><main>
+<h1>진선여고 한국사2 초고난도 문제</h1>
+<div class="sub">8·15 광복 이후 · 순서 배열 · 연도 쓰기 · 사건 사이 · 빈칸 채우기 (무한 생성)</div>
+<div class="row" id="tabs"><button id="t1" class="on">문제 풀기</button><button id="t2">오답노트 (0)</button></div>
+<div id="v"></div>
+</main>
+<script>
+const D=`1863|고종 즉위와 흥선 대원군 집권
+1866|병인양요
+1866|제너럴 셔먼호 사건
+1871|신미양요
+1875|운요호 사건
+1876|강화도 조약(조·일 수호 조규) 체결
+1880|통리기무아문 설치
+1881|영선사 파견
+1882|임오군란
+1882|조·미 수호 통상 조약 체결
+1883|보빙사 파견
+1884|갑신정변
+1885|거문도 사건
+1886|육영공원 설립
+1894|동학 농민 운동 1차 봉기
+1894|제1차 갑오개혁 시작
+1895|을미사변
+1896|아관 파천
+1896|독립 협회 창립
+1897|대한 제국 수립
+1898|만민 공동회 개최
+1899|대한국 국제 반포
+1904|한·일 의정서 체결
+1904|제1차 한·일 협약 체결
+1905|을사늑약 체결
+1906|통감부 설치
+1907|헤이그 특사 파견
+1907|국채 보상 운동 시작
+1907|신민회 결성
+1907|대한 제국 군대 해산
+1908|동양 척식 주식회사 설립
+1909|안중근의 이토 히로부미 처단
+1910|국권 피탈(한·일 병합 조약)
+1912|토지 조사령 공포
+1919|3·1 운동
+1919|대한민국 임시 정부 수립
+1920|봉오동 전투
+1920|청산리 대첩
+1920|회사령 폐지
+1923|형평사 창립
+1926|6·10 만세 운동
+1927|신간회 창립
+1929|광주 학생 항일 운동
+1931|한인 애국단 조직
+1932|윤봉길 의거
+1938|국가 총동원법 공포
+1940|한국 광복군 창설
+1943|카이로 회담
+1945|8·15 광복
+1945|모스크바 3국 외상 회의
+1946|제1차 미·소 공동 위원회 개최
+1948|제주 4·3 사건
+1948|5·10 총선거
+1948|대한민국 정부 수립
+1950|6·25 전쟁 발발
+1953|정전 협정 체결
+1954|사사오입 개헌
+1960|4·19 혁명
+1961|5·16 군사 정변
+1962|제1차 경제 개발 5개년 계획 시작
+1965|한·일 협정 체결
+1970|새마을 운동 시작
+1972|7·4 남북 공동 성명
+1972|10월 유신
+1979|부·마 민주 항쟁
+1980|5·18 민주화 운동
+1987|6월 민주 항쟁
+1988|서울 올림픽 개최
+1991|남북 유엔 동시 가입
+1997|외환 위기(IMF 구제 금융 요청)
+2000|6·15 남북 공동 선언
+2007|10·4 남북 정상 선언
+1945|조선 건국 준비 위원회 결성
+1946|정읍 발언
+1946|좌우 합작 위원회 구성
+1947|제2차 미·소 공동 위원회 개최
+1948|남북 협상(김구·김규식 평양 방문)
+1948|제헌 헌법 공포
+1948|반민족 행위 처벌법 제정
+1949|농지 개혁법 공포
+1950|인천 상륙 작전
+1951|1·4 후퇴
+1952|발췌 개헌
+1953|한·미 상호 방위 조약 체결
+1958|진보당 사건
+1960|3·15 부정 선거
+1960|장면 내각 출범
+1963|제3공화국 출범
+1964|6·3 시위
+1964|베트남 파병 시작
+1966|한·미 행정 협정(SOFA) 체결
+1968|1·21 사태
+1968|국민 교육 헌장 선포
+1969|3선 개헌
+1970|전태일 분신
+1970|경부 고속 국도 개통
+1973|6·23 평화 통일 외교 정책 선언
+1974|긴급 조치 1호 발표
+1976|3·1 민주 구국 선언
+1977|수출 100억 달러 달성
+1979|10·26 사태
+1979|12·12 사태
+1981|제5공화국 출범
+1987|박종철 고문 치사 사건
+1987|6·29 선언
+1990|3당 합당
+1991|남북 기본 합의서 채택
+1993|문민정부 출범
+1993|금융 실명제 실시
+1995|지방 자치제 전면 실시
+1996|OECD 가입
+1998|김대중 정부 출범
+1998|금강산 관광 시작
+2002|한·일 월드컵 공동 개최
+2007|한·미 FTA 체결`.split('\n').map(s=>{const[a,b]=s.split('|');return{y:+a,n:b}}).filter(e=>e.y>=1945).sort((a,b)=>a.y-b.y);
+const R=n=>Math.floor(Math.random()*n),sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const f=e=>e.n+'('+e.y+')',tl=a=>[...a].sort((x,y)=>x.y-y.y).map(f).join(' → ');
+function gOrder(){const s=R(D.length-9),w=sh(D.slice(s,s+9)),p=[];for(const e of w)if(!p.some(x=>x.y==e.y))p.push(e);if(p.length<4)return gOrder();p.length=4;const L='가나다라';
+const c=[...p.keys()].sort((a,b)=>p[a].y-p[b].y).map(i=>L[i]).join('-'),S=new Set([c]);while(S.size<5)S.add(sh([...L]).join('-'));const o=sh([...S]);
+return{t:'order',text:'다음 사건을 일어난 순서대로 옳게 배열한 것은?',items:p.map((e,i)=>L[i]+'. '+e.n),o,a:o.indexOf(c),ex:tl(p)}}
+function gYear(){const e=D[R(D.length)];return{t:'year',text:'다음 사건이 일어난 연도(서기)를 쓰시오.',big:e.n,a:e.y,ex:f(e)}}
+const nz=s=>String(s).replace(/[\s·.\-]/g,'').toLowerCase();
+const F=`1945년 모스크바 3국 외상 회의에서는 최대 ( )년간의 신탁 통치 실시가 결정되었다.|5/오
+1946년 이승만은 ( ) 발언을 통해 남한만의 단독 정부 수립을 주장하였다.|정읍
+1946년 김규식·여운형 등 중도 세력은 ( ) 위원회를 구성하여 미·소 공동 위원회의 성공을 추진하였다.|좌우 합작
+5·10 총선거로 구성된 ( ) 국회는 헌법을 제정하고 이승만을 초대 대통령으로 선출하였다.|제헌
+1948년 제헌 국회는 일제 강점기 친일 행위자 처벌을 위해 ( ) 처벌법을 제정하였다.|반민족 행위/반민족행위자
+1948년 12월 제( )차 유엔 총회는 대한민국 정부를 한반도의 유일한 합법 정부로 승인하였다.|3/삼
+1949년 제정된 ( )은 유상 매수·유상 분배를 원칙으로 한 토지 개혁 법률이다.|농지 개혁법/농지개혁
+북한군은 1950년 6월 25일 ( )도선 전역에서 기습 남침을 개시하였다.|38/삼십팔
+1950년 9월 국군과 유엔군은 ( ) 작전으로 전세를 역전시키고 서울을 수복하였다.|인천 상륙
+1951년 7월 ( )에서 휴전 회담이 시작되었으나 이후 판문점으로 옮겨 진행되었다.|개성
+1952년 임시 수도 부산에서 대통령 직선제 등을 내용으로 한 ( ) 개헌이 통과되었다.|발췌
+1954년 ( ) 개헌은 초대 대통령에 한하여 중임 제한을 철폐하였다.|사사오입
+1953년 정전 협정 이후 체결된 ( ) 조약은 한·미 군사 동맹의 법적 근거가 되었다.|한미 상호 방위/한미상호방위
+1960년 ( ) 부정 선거에 항의하는 마산 시위 중 김주열 학생이 사망한 채 발견되었다.|3·15/315
+제2공화국에서 대통령은 윤보선, 국무총리는 ( )이 맡았다.|장면
+5·16 군사 정변 직후 군사 정부는 ( )를 설치하여 국정을 장악하였다.|국가 재건 최고 회의
+1964년 한·일 회담에 반대하는 ( ) 시위가 일어나자 정부는 비상계엄을 선포하였다.|6·3/63
+한·일 협정으로 받은 청구권 자금 일부는 ( ) 건설 등 경제 개발에 사용되었다.|포항 제철/포항종합제철/포스코/포항제철소
+1969년 박정희 대통령의 장기 집권을 위해 ( ) 개헌이 추진되었다.|3선
+1970년 ( )은 근로 기준법 준수를 외치며 분신하여 노동 운동의 계기를 만들었다.|전태일
+1972년 7·4 남북 공동 성명에서 합의된 통일 3대 원칙은 자주, 평화, ( )이다.|민족 대단결/민족적 대단결
+1972년 유신 헌법에서 대통령은 ( )에서 간접 선거로 선출되었다.|통일 주체 국민 회의
+1974년 긴급 조치 ( )호는 유신 헌법에 대한 부정·반대·비방을 금지하였다.|1/일
+제3차 경제 개발 5개년 계획(1972~1976)은 철강·기계·조선 등 ( ) 공업 육성에 중점을 두었다.|중화학
+1973년 제1차 ( ) 파동으로 유가가 폭등하여 한국 경제가 타격을 받았다.|석유/오일
+1979년 YH 무역 사건과 김영삼 의원 제명을 계기로 ( ) 민주 항쟁이 일어났다.|부마
+1979년 ( ) 사태로 신군부가 군권을 장악하는 계기가 되었다.|12·12/1212
+1980년 5월 17일 신군부는 ( )을 전국으로 확대하여 정치 활동을 금지하였다.|비상계엄
+5·18 민주화 운동 기록물은 2011년 유네스코 ( )에 등재되었다.|세계 기록 유산/세계기록유산
+1987년 6월 민주 항쟁의 결과 노태우는 대통령 직선제 개헌을 약속하는 ( )을 발표하였다.|6·29 선언/6·29/629
+1987년 개정된 헌법은 대통령 ( ) 제와 5년 단임제를 규정하였다.|직선
+노태우 정부는 ( ) 정책을 추진하여 소련·중국 등 공산권 국가와 수교하였다.|북방
+1990년 통일 민주당·민주 정의당·신민주 공화당이 합당하여 ( )당이 창당되었다.|민주 자유
+1991년 남북 기본 합의서의 정식 명칭은 ‘남북 사이의 화해와 불가침 및 ( )에 관한 합의서’이다.|교류·협력/교류협력
+1993년 김영삼 정부는 ( ) 제를 실시하여 금융 거래의 투명성을 높였다.|금융 실명
+1995년 김영삼 정부는 ( ) 제를 전면 실시하여 지방 선거를 동시에 치렀다.|지방 자치
+1997년 외환 위기로 정부는 ( )에 구제 금융을 요청하였다.|IMF/국제 통화 기금
+김대중 정부는 포용적인 대북 정책인 ( ) 정책을 추진하였다.|햇볕
+2000년 6·15 남북 공동 선언은 김대중 대통령과 국방위원장 ( )이 평양에서 서명하였다.|김정일
+2007년 10·4 남북 정상 선언은 ( ) 대통령과 김정일 국방위원장이 서명하였다.|노무현`.split('\n').map(l=>{const[s,a]=l.split('|'),al=a.split('/');return{s,a:al[0],al:al.map(nz)}});
+function gFill(){const e=F[R(F.length)];return{t:'fill',text:'다음 글의 빈칸에 들어갈 알맞은 용어를 쓰시오.',big:e.s,a:e.a,al:e.al,ex:e.s.replace('( )','【'+e.a+'】')}}
+function gBet(){for(;;){const i=R(D.length),j=i+3+R(8);if(j>=D.length)continue;const A=D[i],B=D[j];if(B.y-A.y<3||B.y-A.y>25)continue;
+const cs=D.slice(i+1,j).filter(e=>e.y>A.y&&e.y<B.y);if(!cs.length)continue;const C=cs[R(cs.length)];
+const out=D.filter(e=>e.y<A.y||e.y>B.y).sort((x,y)=>Math.min(Math.abs(x.y-A.y),Math.abs(x.y-B.y))-Math.min(Math.abs(y.y-A.y),Math.abs(y.y-B.y))).slice(0,12);
+const ds=sh(out).slice(0,4),all=sh([C,...ds]);return{t:'bet',text:'다음 두 사건 사이에 일어난 사건으로 가장 적절한 것은?',big:A.n+' ~ '+B.n,o:all.map(e=>e.n),a:all.indexOf(C),ex:tl([A,B,C,...ds])}}}
+const G={order:gOrder,year:gYear,bet:gBet,fill:gFill};let mode='all',q,st={ok:0,no:0},W=ld();
+function ld(){try{return JSON.parse(localStorage.getItem('jsw')||'[]')}catch(e){return[]}}
+function sv(){try{localStorage.setItem('jsw',JSON.stringify(W))}catch(e){}}
+const $=id=>document.getElementById(id),V=$('v');
+const fm=(q,u)=>q.o?q.o[u]:q.t=='fill'?u:u+'년';
+function body(q){return '<div>'+q.text+'</div>'+(q.big?'<div class="big">'+q.big+'</div>':'')+(q.items?'<ol class="it">'+q.items.map(x=>'<li>'+x+'</li>').join('')+'</ol>':'')}
+function nxt(){q=G[mode==='all'?['order','year','bet','fill'][R(4)]:mode]();draw()}
+function draw(){const m=[['all','전체'],['order','순서 배열'],['year','연도 쓰기'],['bet','사건 사이'],['fill','빈칸 채우기']];
+V.innerHTML='<div class="row">'+m.map(x=>'<button data-m="'+x[0]+'" class="'+(mode==x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div><div class="mu">정답 '+st.ok+' · 오답 '+st.no+'</div><div class="card" id="q">'+body(q)+(q.o?q.o.map((x,i)=>'<button class="opt" data-i="'+i+'">'+(q.t=='order'?'①②③④⑤'[i]+' ':'①②③④⑤'[i]+' ')+x+'</button>').join(''):'<input id="in" '+(q.t=='fill'?'type="text" style="width:220px" placeholder="용어"':'type="number" inputmode="numeric" placeholder="숫자"')+'> <button id="go">제출</button>')+'<div id="r"></div></div>';
+V.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;nxt()});
+V.querySelectorAll('.opt').forEach(b=>b.onclick=()=>fin(+b.dataset.i));
+if(!q.o){$('go').onclick=()=>{const v=$('in').value;if(v!=='')fin(q.t=='fill'?v:+v)};$('in').onkeydown=e=>{if(e.key==='Enter')$('go').click()}}}
+function fin(u){if(q.done)return;q.done=1;const ok=q.t=='fill'?q.al.includes(nz(u)):u===q.a;ok?st.ok++:st.no++;
+if(!ok){W.unshift({q:{...q,done:0},u});W=W.slice(0,300);sv();tabs()}
+document.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add('ok');else if(i===u)b.classList.add('no')});
+if(!q.o){$('in').disabled=true;$('go').disabled=true}
+$('r').innerHTML='<div class="res"><div class="'+(ok?'g">정답입니다':'b">오답')+'</div>'+(ok?'':'<div>내 답: '+fm(q,u)+'</div><div>정답: <b>'+fm(q,q.a)+'</b></div>')+'<div class="mu">'+(q.t=='fill'?'해설: ':'연표: ')+q.ex+'</div></div><div class="row"><button id="nx" class="on">다음 문제</button></div>';$('nx').onclick=nxt}
+function tabs(){$('t2').textContent='오답노트 ('+W.length+')'}
+function notes(){V.innerHTML='<div class="row"><button id="clr">전체 삭제</button></div>'+(W.length?W.map((w,k)=>'<div class="card">'+body(w.q)+(w.q.o?'<div class="mu">'+w.q.o.map((x,i)=>'①②③④⑤'[i]+' '+x).join('<br>')+'</div>':'')+'<div class="res"><div class="b">내 답: '+fm(w.q,w.u)+'</div><div>정답: <b>'+fm(w.q,w.q.a)+'</b></div><div class="mu">'+(w.q.t=='fill'?'해설: ':'연표: ')+w.q.ex+'</div></div><div class="row"><button data-d="'+k+'">외웠어요(삭제)</button></div></div>').join(''):'<div class="card mu">오답이 없습니다.</div>');
+V.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{W.splice(+b.dataset.d,1);sv();tabs();notes()});
+$('clr').onclick=()=>{W=[];sv();tabs();notes()}}
+$('t1').onclick=()=>{$('t1').className='on';$('t2').className='';draw()};
+$('t2').onclick=()=>{$('t2').className='on';$('t1').className='';notes()};
+tabs();nxt();
+</script></body></html>
